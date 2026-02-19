@@ -1,0 +1,143 @@
+:root {
+  --bg: #07070a;
+  --card: rgba(255, 255, 255, 0.06);
+  --stroke: rgba(255, 255, 255, 0.12);
+  --text: rgba(255, 255, 255, 0.92);
+  --muted: rgba(255, 255, 255, 0.65);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  background: radial-gradient(1000px 600px at 20% 10%, rgba(200, 120, 255, 0.18), transparent),
+    radial-gradient(900px 500px at 80% 20%, rgba(80, 200, 255, 0.16), transparent),
+    var(--bg);
+  color: var(--text);
+}
+
+a { color: rgba(180, 220, 255, 0.95); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* AUTH */
+.authWrap { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+.authCard {
+  width: 100%; max-width: 420px;
+  border: 1px solid var(--stroke);
+  background: var(--card);
+  border-radius: 20px;
+  padding: 24px;
+  backdrop-filter: blur(10px);
+}
+.brand { margin: 0 0 10px 0; font-size: 20px; letter-spacing: 0.5px; }
+.authForm { display: grid; gap: 14px; margin-top: 18px; }
+.authForm label { display: grid; gap: 8px; font-size: 13px; color: var(--muted); }
+.authForm input {
+  width: 100%; padding: 12px 12px; border-radius: 12px;
+  border: 1px solid var(--stroke);
+  background: rgba(0, 0, 0, 0.25);
+  color: var(--text);
+  outline: none;
+}
+.authForm input:focus { border-color: rgba(180, 220, 255, 0.5); }
+.authFoot { margin-top: 14px; color: var(--muted); font-size: 13px; }
+
+/* BUTTONS */
+.btnPrimary {
+  border: 0; cursor: pointer;
+  padding: 12px 14px;
+  border-radius: 14px;
+  font-weight: 600;
+  color: #0a0a0d;
+  background: rgba(255, 255, 255, 0.92);
+}
+.btnPrimary:disabled { opacity: 0.6; cursor: not-allowed; }
+.btnGhost {
+  border: 1px solid var(--stroke);
+  cursor: pointer;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--text);
+}
+
+/* APP */
+.appShell { min-height: 100vh; }
+.topBar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--stroke);
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(12px);
+}
+.logo { font-weight: 700; letter-spacing: 0.4px; }
+.main { padding: 22px; }
+.grid {
+  display: grid; gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  margin-top: 16px;
+}
+.card {
+  border: 1px solid var(--stroke);
+  background: var(--card);
+  border-radius: 18px;
+  padding: 16px;
+}
+.cardTitle { font-weight: 700; margin-bottom: 6px; }
+.cardMeta { color: var(--muted); font-size: 12px; margin-bottom: 14px; }
+.muted { color: var(--muted); }
+.errorBox {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 80, 80, 0.4);
+  background: rgba(255, 80, 80, 0.1);
+  color: rgba(255, 200, 200, 0.95);
+}
+.errorBox code { font-size: 12px; opacity: 0.95; }
+.infoBox {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(100, 180, 255, 0.35);
+  background: rgba(100, 180, 255, 0.08);
+  color: rgba(220, 240, 255, 0.95);
+  font-size: 14px;
+}
+.infoBox a { color: rgba(150, 210, 255, 0.95); }
+
+/* 3D viewer & space page */
+.viewerSection { margin: 20px 0; }
+.viewerWrap {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--stroke);
+  background: rgba(0, 0, 0, 0.3);
+  max-width: 560px;
+  aspect-ratio: 1;
+}
+.viewerWrap model-viewer,
+.viewerWrap .viewer {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+}
+.badgeRow { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+.badge {
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text);
+}
+.badge.ghost { background: transparent; border: 1px solid var(--stroke); color: var(--muted); }
+.spacePage .spaceInfo {
+  margin-top: 24px;
+  display: grid;
+  gap: 10px;
+  max-width: 400px;
+}
+.spaceInfoRow { display: flex; justify-content: space-between; gap: 12px; }
+.spaceInfoRow span:first-child { color: var(--muted); }
